@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 151 100% 50%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 190 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 270 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 151 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom colors for the theme */
+    --neon-green: 151 100% 50%;
+    --neon-cyan: 190 100% 50%;
+    --neon-purple: 270 100% 60%;
+    --terminal-green: 120 100% 40%;
+    --code-bg: 220 15% 8%;
+    --glow-green: 0 0% 0% / 0;
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .text-gradient-neon {
+    @apply bg-gradient-to-r from-[hsl(var(--neon-green))] via-[hsl(var(--neon-cyan))] to-[hsl(var(--neon-purple))] bg-clip-text text-transparent;
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px hsl(var(--neon-green) / 0.3),
+                0 0 40px hsl(var(--neon-green) / 0.2),
+                0 0 60px hsl(var(--neon-green) / 0.1);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.3),
+                0 0 40px hsl(var(--neon-cyan) / 0.2);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 10px hsl(var(--neon-green) / 0.5),
+                 0 0 20px hsl(var(--neon-green) / 0.3),
+                 0 0 30px hsl(var(--neon-green) / 0.2);
+  }
+
+  .terminal-border {
+    @apply border border-[hsl(var(--neon-green)/0.3)] rounded-lg;
+    box-shadow: inset 0 0 20px hsl(var(--neon-green) / 0.05);
+  }
+
+  .code-block {
+    @apply bg-[hsl(var(--code-bg))] rounded-lg font-mono text-sm;
+    background: linear-gradient(180deg, hsl(220 15% 10%) 0%, hsl(220 15% 6%) 100%);
+  }
+
+  .scanline {
+    background: linear-gradient(
+      transparent 50%,
+      hsl(var(--neon-green) / 0.02) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+  }
+
+  .grid-pattern {
+    background-image: 
+      linear-gradient(hsl(var(--neon-green) / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--neon-green) / 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+}
+
+@layer utilities {
+  .animate-typing {
+    animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+  }
+
+  @keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+  }
+
+  @keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: hsl(var(--neon-green)) }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsl(var(--neon-green) / 0.3),
+                  0 0 40px hsl(var(--neon-green) / 0.2);
+    }
+    50% { 
+      box-shadow: 0 0 30px hsl(var(--neon-green) / 0.5),
+                  0 0 60px hsl(var(--neon-green) / 0.3);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+}
